@@ -36,8 +36,7 @@ There is also a safety cap of 20,000 steps and the box refuses to lock if it can
 ```
 README.md
 PROJECT_SUBMITTION.md
-hardware/
-   Snack Safe STLs     print-ready STL files, already oriented, plus a zip of them
+hardware/              print-ready STL files, already oriented, plus a zip of them
    WIRING.md           pin table and power wiring
    CAD                 STEP files (import into Onshape/Fusion) + snacksafe_v9.py (generates all of them)
 src/
