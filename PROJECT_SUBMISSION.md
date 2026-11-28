@@ -11,9 +11,16 @@
 ## 2. Project overview
 
 - **Project title:** Snack Safe
-- **Problem statement:** 
+- **Problem statement:**
+  People often consume snacks without considering their calorie content or the physical activity associated with burning those calories. SnackSafe humorously addresses this by introducing an unnecessary but entertaining barrier between people and their favourite snacks.
+  
 - **Proposed solution:**
-- **Who benefits from this project?** 
+  SnackSafe is an electronic snack-locking system that requires users to complete a calculated number of steps before accessing their snacks.
+
+  The user places a snack inside the safe, enters its calorie content and their body weight, and the system calculates the approximate number of steps required to unlock it. A display shows the target step count and tracks the user's progress. Once the target is reached, the locking mechanism automatically releases the safe.
+  
+- **Who benefits from this project?**
+  Anyone who wants to make earning their snacks a little more fun.
 
 ## 3. Technical details
 
