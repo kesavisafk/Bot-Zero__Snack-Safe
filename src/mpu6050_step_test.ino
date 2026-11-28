@@ -1,17 +1,3 @@
-/*
- * MPU6050 STEP COUNTER TEST  -  classic ESP32 dev board, SDA=GPIO21, SCL=GPIO22
- *
- * Uses the same MPU6050 library calls as your working jump-controller code
- * (library "MPU6050" by Electronic Cats / Jeff Rowberg: initialize() + getAcceleration()),
- * and ignores the WHO_AM_I mismatch just like that code did.
- *
- * Wiring:  VCC -> 3V3,  GND -> GND,  SDA -> GPIO21,  SCL -> GPIO22
- * Serial Monitor: 115200 baud.
- *
- * Before touching the sensor it reads the SDA/SCL pin levels and scans the I2C bus, so if the
- * sensor is not found you will see WHY (power / pull-ups / shorted line / swapped wires).
- * PLOT_MODE 1 = raw signal for Tools > Serial Plotter.
- */
 #include <Wire.h>
 #include <MPU6050.h>
 #include <math.h>
@@ -21,7 +7,6 @@
 const int PIN_SDA = 21;
 const int PIN_SCL = 22;
 
-// ---- step tuning (units: g) ----
 const float HI_THRESH = 0.04f;
 const float LO_THRESH = 0.015f;
 const float MAX_PEAK  = 0.70f;
@@ -51,7 +36,6 @@ int scanBus() {
   return found;
 }
 
-// Idle level of the two lines BEFORE I2C starts. Both should be HIGH (pulled up by the GY-521 board).
 void checkLines() {
   pinMode(PIN_SDA, INPUT); pinMode(PIN_SCL, INPUT);
   delay(50);
@@ -69,7 +53,7 @@ void findSensor() {
     checkLines();
     Wire.begin(PIN_SDA, PIN_SCL);
     Wire.setClock(100000);
-    delay(500);                                   // same power-up wait as your working code
+    delay(500);                                   
     Serial.println("Scanning I2C (GPIO21=SDA, GPIO22=SCL)...");
     if (scanBus() > 0) return;
 
@@ -92,7 +76,7 @@ void findSensor() {
 float readMagG(bool &ok) {
   int16_t ax, ay, az;
   mpu->getAcceleration(&ax, &ay, &az);
-  ok = !(ax == 0 && ay == 0 && az == 0);          // all zeros = no data
+  ok = !(ax == 0 && ay == 0 && az == 0);         
   float x = ax / 16384.0f, y = ay / 16384.0f, z = az / 16384.0f;
   return sqrtf(x * x + y * y + z * z);
 }
@@ -140,7 +124,7 @@ void setup() {
   findSensor();
 
   mpu = new MPU6050(mpuAddr);
-  mpu->initialize();                               // exactly what your working code did
+  mpu->initialize();                               
   delay(200);
   Serial.print("MPU ready at "); printAddr(mpuAddr);
   Serial.println(" (WHO_AM_I mismatch is ignorable on clone chips).");
@@ -149,7 +133,7 @@ void setup() {
 
 void loop() {
   unsigned long now = millis();
-  if (now - lastSample < 20) return;               // 50 Hz
+  if (now - lastSample < 20) return;               
   lastSample = now;
 
   bool ok;
