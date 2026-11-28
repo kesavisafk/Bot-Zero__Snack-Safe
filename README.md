@@ -35,6 +35,7 @@ There is also a safety cap of 20,000 steps and the box refuses to lock if it can
 
 ```
 README.md
+PROJECT_SUBMITTION.md
 hardware/
    Snack Safe STLs     print-ready STL files, already oriented, plus a zip of them
    WIRING.md           pin table and power wiring
@@ -42,8 +43,8 @@ hardware/
 src/
   snacksafe_full.ino      the main firmware
   mpu6050_step_test.ino   stand-alone sensor + I2C scanner + step test
-docs/
-                       extra documents
+media/                 photos and demo screenshots
+docs/                  extra documents
 ```
 
 ## Bill of materials
