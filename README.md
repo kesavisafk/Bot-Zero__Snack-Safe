@@ -4,11 +4,6 @@ A 3D-printed lock box that only opens after you have walked enough steps to "ear
 Put your snack in the box, turn the knob to the snack's calories, press, close the lid, and carry the box around.
 An MPU6050 motion sensor counts your steps and a servo-driven bolt unlocks the box when the count reaches zero.
 
-Inspired by the "Snack Safe" from Unnecessary Inventions.
-
-> **Status:** the CAD was checked by computer for overlapping parts, and the step-counting logic was tested on
-> simulated signals. Nothing here has been test-printed or run on real hardware yet, so expect to adjust fits,
-> servo angles and step thresholds.
 
 ---
 
@@ -34,18 +29,21 @@ There is also a safety cap of 20,000 steps and the box refuses to lock if it can
 | Sensor | MPU6050 accelerometer (step counting) |
 | Lock | SG90 / MG90S servo + pinion + rack bolt (20 mm travel) |
 | Display / input | 16x2 I2C LCD, rotary encoder with button, red and green LEDs |
-| Power | 18650 cell, TP4056 USB-C charger, 5 V boost converter |
+| Power | 18650 7.4V cell pack, TP5100 USB-C charger, 5 V buck converter |
 
 ## Folder contents
 
 ```
 README.md
-WIRING.md            pin table and power wiring
-cad/                 STEP files (import into Onshape/Fusion) + snacksafe_v9.py (generates all of them)
-printable/           print-ready STL files, already oriented, plus a zip of them
-firmware/
+hardware/
+   Snack Safe STLs     print-ready STL files, already oriented, plus a zip of them
+   WIRING.md           pin table and power wiring
+   CAD                 STEP files (import into Onshape/Fusion) + snacksafe_v9.py (generates all of them)
+src/
   snacksafe_full.ino      the main firmware
   mpu6050_step_test.ino   stand-alone sensor + I2C scanner + step test
+docs/
+                       extra documents
 ```
 
 ## Bill of materials
@@ -58,16 +56,14 @@ firmware/
 | KY-040 rotary encoder | 1 | 6 mm D-shaft |
 | SG90 or MG90S servo | 1 | |
 | 5 mm LEDs red + green, 220 ohm resistors | 1 each / 2 | |
-| BSS138 4-channel I2C level shifter | 1 | protects the ESP32 from the LCD's 5 V |
-| 18650 cell, TP4056 USB-C module, 5 V boost, slide switch | 1 each | |
+| 18650 cell 7.4V pack, TP5100 charging module, 5 V buck, slide switch | 1 each | |
 | 1000 uF capacitor | 1 | across the 5 V rail near the servo |
 | 3 mm acrylic sheet, cut to **135 x 95 mm** | 1 | glued into the back window recess |
-| Print-in-place hinges, **55 mm long, 40 mm wide, 8 mm high**, screw holes 35 mm apart | 2 | from the MakerWorld hinge generator (not included) |
+| Print-in-place hinges, **55 mm long, 40 mm wide, 8 mm high**, screw holes 35 mm apart | 2 | from the MakerWorld hinge generator |
 | M3 x 10 countersunk screws | 14 | 8 hinges + 6 back plate |
 | M3 x 6 screws | 4 | LCD |
 | M4 x 25 screws | 2 | handle, screwed up from inside the snack box |
 | Small self-tapping screws (come with the servo) | 2 | servo flange |
-| 3 mm rod or M3 bolt | 2 | hinge pin if your hinge needs one |
 | Optional: 28 mm speaker, PAM8403 module | 1 | grille is modeled, firmware does not play sound yet |
 
 ## Printing
@@ -83,14 +79,15 @@ All STL files in `printable/` are already turned the right way up. **Do not rota
 | `5_bolt` | PETG or nylon, 0.12-0.16 mm, 100% infill | rack teeth up |
 | `6_pinion` | PETG or nylon, 0.12-0.16 mm, 100% infill | lies flat |
 | `7_back_plate` | PETG, 0.2 mm, 4 walls, 30% | countersunk face on the bed, rib facing up |
+| `8_hinge` | PETG, 0.2 mm, 4 walls, 30% | countersunk face on the bed, pin facing up |
 
 - **Bed size:** the console and base are 160 x 130 mm, so you need a bed of about 170 x 140 mm.
-- **Time:** roughly **14-19 hours** on a fast printer, **29-36 hours** on a standard one, about 0.55-0.65 kg of
+- **Time:** roughly **6-12 hours** on a fast printer, **14-19 hours** on a standard one, about 0.55-0.65 kg of
   filament. This is an estimate from part volume, so check it in your slicer.
 - **Screw holes:** M3 pilot holes in the posts and bosses are 3.0 mm, and the back plate clearance holes are 3.6 mm
   with a 7 mm countersink. If screws are still too tight, ream the holes with a 3.0 mm drill. If they are
   too loose, reduce `M3_PILOT` in the CAD script and reprint.
-- **Hinges:** the printed hinge holes may be only 3.0 mm. Drill them out to 3.4 mm so an M3 screw does not split the leaf.
+- **Hinges:** the printed hinge holes are of 3.0 mm, M3 screws will fit right in.
 
 ## Assembly
 
