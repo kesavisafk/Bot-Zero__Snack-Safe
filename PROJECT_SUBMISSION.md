@@ -2,18 +2,18 @@
 
 ## 1. Team details
 
-- **Team name:**
-- **Team leader:**
-- **Team members:**
-- **College / institution:**
-- **Contact email or phone (team leader):**
+- **Team name:** Bot Zero
+- **Team leader:** Kesav Krishna
+- **Team members:** Isaac Bijo
+- **College / institution:** Rajagiri School of Engineering and Technology
+- **Contact email or phone (team leader):** kesav07k@gmail.com, 9946312855
 
 ## 2. Project overview
 
-- **Project title:**
-- **Problem statement:**
+- **Project title:** Snack Safe
+- **Problem statement:** 
 - **Proposed solution:**
-- **Who benefits from this project?**
+- **Who benefits from this project?** 
 
 ## 3. Technical details
 
