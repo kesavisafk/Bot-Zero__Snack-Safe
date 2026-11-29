@@ -9,8 +9,17 @@ An MPU6050 motion sensor counts your steps and a servo-driven bolt unlocks the b
 
 ---
 
+# Original Video
+
 
 https://github.com/user-attachments/assets/91051f17-ffbe-43fb-9966-fd96c32b82d6
+
+
+# Updated Video
+
+
+[![Watch the video](https://youtube.com)](https://youtu.be/VFNWlFqFt2I)
+
 
 
 ## How it works
