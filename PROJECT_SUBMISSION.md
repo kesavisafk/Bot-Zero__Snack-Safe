@@ -26,13 +26,13 @@ The user places a snack inside the safe, enters its calorie content and their bo
   * SG90 / MG90S micro servo
   * Red and green LEDs (locked / unlocked indicators)
   * BSS138 I2C level shifter (protects the 3.3 V ESP32 from the LCD's 5 V)
-  * 18650 Li-ion cell, TP4056 USB-C charging module, 5 V boost converter, slide switch, 1000 uF capacitor
+  * 18650 7.4V Li-ion cell pack, TP4056 USB-C charging module, 5 V buck converter, 1000 uF capacitor
   * 3D-printed enclosure (console, snack base, handle, knob, back plate), rack-and-pinion lock parts, print-in-place hinges and a 3 mm acrylic window
 * **Software / programming languages / frameworks used:**
   * C++ (Arduino framework for ESP32) for the firmware, written in the Arduino IDE
   * Python with the CadQuery library to generate the parametric CAD model (STEP and STL files)
   * Onshape for viewing and editing the CAD, and a slicer for 3D printing
-* **Sensors, boards, or modules used:** ESP32 DevKit, MPU6050 (3-axis accelerometer used as a pedometer), rotary encoder, 16x2 I2C LCD, SG90 servo, TP4056 charger module, 5 V boost module, I2C level shifter.
+* **Sensors, boards, or modules used:** ESP32 DevKit, MPU6050 (3-axis accelerometer used as a pedometer), rotary encoder, 16x2 I2C LCD, SG90 servo, TP5100 charger module, 5 V buck module.
 * **Communication protocols / connectivity (if any):** I2C (MPU6050 and LCD share the SDA/SCL bus), PWM (servo control), GPIO (encoder and LEDs) and USB serial for programming and debugging. There is no wireless connectivity in the current version.
 
 ## 4. Implementation
@@ -64,11 +64,11 @@ The user places a snack inside the safe, enters its calorie content and their bo
 * Basic soldering and screwdriver tools
 
 **Build and run**
-1. Print the STL files in `hardware/printable/` (settings and orientation are in `docs/ASSEMBLY.md`).
+1. Print the STL files in `hardware/printable/` (settings and orientation included with the README.
 2. Wire the electronics following `hardware/WIRING.md`.
 3. Upload `src/mpu6050_step_test/mpu6050_step_test.ino` first to check that the sensor is found and steps are counted.
 4. Upload `src/snacksafe_full/snacksafe_full.ino` to an ESP32 Dev Module.
-5. Assemble the box following `docs/ASSEMBLY.md` and test the lock empty.
+5. Assemble the box following the README.md.
 
 **Usage**
 1. Put a snack in the box and turn the knob to its calories.
@@ -78,9 +78,9 @@ The user places a snack inside the safe, enters its calorie content and their bo
 
 ## 6. Demo
 
-* **Demo video link (if available):** [add link here]
+* **Demo video link (if available):** [https://youtu.be/VFNWlFqFt2I]
 * **Photos / screenshots:** added to the `media/` folder.
-* **Circuit diagram / CAD / block diagram:** `hardware/block_diagram.png`, `hardware/WIRING.md` and the CAD files in `hardware/cad/`.
+* **Circuit diagram / CAD / `hardware/WIRING.md` and the CAD files in `hardware/cad/`.
 
 ## 7. Challenges and future improvements
 
@@ -108,10 +108,9 @@ The user places a snack inside the safe, enters its calorie content and their bo
 
 ## 8. Credits and references
 
-* **Inspiration:** the "Snack Safe" by Unnecessary Inventions.
 * **Libraries and tools:** Arduino-ESP32 core by Espressif, LiquidCrystal_I2C by Frank de Brabander, ESP32Servo by Kevin Harrington and John K. Bennett, the MPU6050 library by Electronic Cats (based on Jeff Rowberg's I2Cdevlib), CadQuery, Onshape.
 * **Hinges:** print-in-place hinge made with a hinge generator from MakerWorld.
-* **AI assistance:** parts of the CAD script, firmware and documentation were developed with help from Claude (Anthropic) and reviewed by the team.
+* **AI assistance:** parts of the CAD script, firmware and documentation were developed with help from Claude and reviewed by us.
 * **Datasheets:** MPU6050, SG90 servo, HD44780 16x2 LCD, TP4056.
 
 ## 9. Declaration
