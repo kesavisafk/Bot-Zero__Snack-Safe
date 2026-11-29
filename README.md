@@ -7,6 +7,12 @@ An MPU6050 motion sensor counts your steps and a servo-driven bolt unlocks the b
 
 > **Status:** the CAD files for the hinges, locking mechanism and handle were not able to be printed out during the length of the event, the finished product and its media will be uploaded to this repository afterwards.
 
+# Finished Prototype
+
+
+![Final](media/snacksafe_final.png)
+
+
 ---
 
 # Original Video
