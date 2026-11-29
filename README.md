@@ -9,6 +9,10 @@ An MPU6050 motion sensor counts your steps and a servo-driven bolt unlocks the b
 
 ---
 
+
+https://github.com/user-attachments/assets/91051f17-ffbe-43fb-9966-fd96c32b82d6
+
+
 ## How it works
 
 1. **Set:** with the lid open, turn the knob to the snack's calories (steps of 5 kcal). The LCD shows the calories and
